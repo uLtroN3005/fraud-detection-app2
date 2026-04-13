@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .box {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            width: 340px;
+            margin: auto;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            padding: 10px;
+            width: 95%;
+            border: none;
+            background: #38bdf8;
+            color: black;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>💳 Fraud Detection System</h1>
+
+<div class="box">
+    <form method="POST" action="/">
+        <input type="number" name="amount" placeholder="Transaction Amount" required>
+        <input type="number" name="location" placeholder="Location Change (0 = No, 1 = Yes)" required>
+        <input type="number" name="freq" placeholder="Transactions per minute" required>
+
+        <button type="submit">Check Transaction</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            {{ result }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
